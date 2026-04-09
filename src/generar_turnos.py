@@ -184,6 +184,9 @@ for emp_id in empleados_activos["id"]:
 # EXPORTAR ARCHIVO FINAL (NOMBRE ÚNICO)
 # =====================================================
 
+# Crear carpeta data si no existe
+(BASE_DIR / "data").mkdir(exist_ok=True)
+
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 nombre_archivo = BASE_DIR / "data" / f"planificacion_{fecha_inicio.date()}_{timestamp}.xlsx"
 
@@ -200,3 +203,6 @@ df_planificacion = pd.DataFrame([
     for asignacion in asignaciones
 ])
 
+# Exportar a Excel
+df_planificacion.to_excel(nombre_archivo, index=False)
+print(f"📁 Archivo generado: {nombre_archivo}")
