@@ -106,3 +106,69 @@ Instalación rápida:
 
 ```bash
 pip install pandas openpyxl
+
+req nuevos
+
+# Automatización de Turnos
+
+## Descripción
+Este proyecto automatiza la planificación de turnos de empleados en Excel, respetando reglas operativas como:
+- Horas semanales por empleado.
+- Descansos consecutivos.
+- Mínimos y máximos de empleados por jornada.
+- Distribución de almuerzos en bloques con capacidad máxima.
+- Exportación de la planificación semanal y actualización del histórico.
+
+## Requerimientos implementados
+1. Carga de datos desde Excel:
+   - Hojas: empleados, configuracion, turnos_definidos, almuerzo_por_turno,
+     almuerzos_definidos, descansos_planificados, historico_turnos.
+
+2. Validaciones básicas:
+   - IDs únicos en empleados.
+   - Al menos un empleado activo.
+   - Parámetros requeridos en configuración.
+
+3. Reglas de negocio:
+   - Horas semanales: 44h trabajo efectivo.
+   - Jornadas de 9h trabajo + 1h almuerzo (10h total).
+   - Un día reducido de 8h trabajo + 1h almuerzo (9h total).
+   - Máximo de personas por bloque de almuerzo.
+   - Descansos consecutivos (2 días por semana).
+   - Validación de mínimos/máximos de empleados por día:
+     - Lunes a viernes: 18–19 empleados.
+     - Sábado: 8 empleados.
+     - Domingo: 5 empleados.
+
+4. Exportación de resultados:
+   - Archivo semanal único: planificacion_YYYY-MM-DD_timestamp.xlsx.
+   - Actualización del histórico en turnos_equipo_actualizado.xlsx.
+   - Cada empleado tiene fila por cada fecha de la semana.
+   - Si el día es descanso → aparece la fecha y el id, pero los demás campos vacíos.
+
+## Estructura de carpetas
+automatizacion_turnos/
+│
+├── src/
+│   └── generar_turnos.py   # Script principal
+│
+├── data/
+│   ├── turnos_equipo.xlsx              # Archivo base con hojas de configuración
+│   ├── planificacion_YYYY-MM-DD_*.xlsx # Archivos generados por semana
+│   └── turnos_equipo_actualizado.xlsx  # Histórico acumulado
+│
+└── readme.txt
+
+## Uso
+1. Activar entorno virtual:
+   venv\Scripts\activate
+
+2. Ejecutar el script:
+   python src\generar_turnos.py
+
+3. Revisar resultados en la carpeta data/.
+
+## Próximos pasos
+- Ajustar lógica para evitar conflictos de cobertura cuando se asignan descansos.
+- Mejorar balance de cargas entre bloques.
+- Documentar ejemplos de salida (df_planificacion).
